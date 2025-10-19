@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Thumbnail Resize Tool 👽</title>
+  <meta name="description" content="Free AI Thumbnail Resize Tool - Instantly resize images for YouTube, Shorts, and custom dimensions. No login, no backend, just upload & resize!">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      text-align: center;
+      padding: 40px;
+    }
+    h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    input, button {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      margin: 8px;
+    }
+    input[type="number"] {
+      width: 80px;
+    }
+    button {
+      background-color: #ff4757;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #ff6b81;
+    }
+    img {
+      margin-top: 20px;
+      border-radius: 10px;
+      max-width: 90%;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+    canvas {
+      display: none;
+    }
+    .footer {
+      margin-top: 30px;
+      font-size: 18px;
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+  <h1>AI Thumbnail Resize Tool</h1>
+  <p>Upload an image and choose a size 👇</p>
+
+  <input type="file" id="upload" accept="image/*" />
+  <br />
+  <button onclick="resizeImage(1280, 720)">YouTube 1280×720</button>
+  <button onclick="resizeImage(1080, 1920)">Shorts 1080×1920</button>
+  <br />
+  <input type="number" id="customW" placeholder="Width" />
+  ×
+  <input type="number" id="customH" placeholder="Height" />
+  <button onclick="customResize()">Custom</button>
+
+  <div id="preview"></div>
+  <canvas id="canvas"></canvas>
+
+  <div class="footer">👽</div>
+
+  <script>
+    let img = new Image();
+
+    document.getElementById('upload').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        img.src = event.target.result;
+        img.onload = () => {
+          document.getElementById('preview').innerHTML = '<img src="' + img.src + '" alt="Uploaded Image" />';
+        };
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function resizeImage(w, h) {
+      if (!img.src) {
+        alert('Please upload an image first.');
+        return;
+      }
+      const canvas = document.getElementById('canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = w;
+      canvas.height = h;
+      ctx.drawImage(img, 0, 0, w, h);
+      const resized = canvas.toDataURL('image/jpeg');
+      document.getElementById('preview').innerHTML = '<img src="' + resized + '" alt="Resized Image" /><br><a href="' + resized + '" download="resized.jpg"><button>Download</button></a>';
+    }
+
+    function customResize() {
+      const w = parseInt(document.getElementById('customW').value);
+      const h = parseInt(document.getElementById('customH').value);
+      if (!w || !h) {
+        alert('Enter custom width and height.');
+        return;
+      }
+      resizeImage(w, h);
+    }
+  </script>
+</body>
+</html>
